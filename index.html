@@ -1,253 +1,437 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Amiri:ital@0;1&family=Cairo:wght@300;400;700&display=swap" rel="stylesheet">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>دعوه فرح</title>
+    <title>دعوة زفاف عمر وحنين</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
     <style>
-        :root {
-            --gold: #d4af37;
-            --dark-bg: #0d0d11;
-            --card-bg: rgba(255, 255, 255, 0.06);
-            --text-light: #f3f3f6;
-        }
-
         * {
             box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+            -webkit-print-color-adjust: exact;
         }
 
         body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background: radial-gradient(circle at center, #1a1a24 0%, var(--dark-bg) 100%);
+            margin: 0;
+            padding: 0;
+            background: #fbf7f2; /* خلفية فاتحة ومريحة ومبهجة */
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            overflow: hidden;
-        }
-
-        /* الظرف المودرن النظيف - عبارة عن كارت أنيق مغلق */
-        .invitation-container {
-            position: relative;
-            width: 360px;
-            height: 480px;
-            background: var(--card-bg);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-radius: 24px;
-            padding: 30px;
+            color: #4a3e3d;
+            min-height: 100vh;
+            overflow-x: hidden;
             display: flex;
-            flex-direction: column;
-            justify-content: center;
             align-items: center;
-            text-align: center;
-            box-shadow: 0 30px 60px rgba(0, 0, 0, 0.4);
-            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
-            cursor: pointer;
-        }
-
-        /* إطار ذهبي داخلي رفيع لإعطاء لمسة فخامة */
-        .invitation-container::before {
-            content: '';
-            position: absolute;
-            top: 15px; left: 15px; right: 15px; bottom: 15px;
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 18px;
-            pointer-events: none;
-            transition: all 0.6s ease;
-        }
-
-        /* واجهة القفل (قبل الضغط) */
-        .cover-content {
-            z-index: 5;
-            transition: all 0.5s ease;
-        }
-
-        .seal-button {
-            width: 80px;
-            height: 80px;
-            background: radial-gradient(circle, #f5d77f 0%, var(--gold) 100%);
-            border-radius: 50%;
-            display: flex;
             justify-content: center;
-            align-items: center;
-            font-size: 1.8rem;
-            box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3);
-            margin-bottom: 25px;
-            animation: pulse 2s infinite;
         }
 
-        .cover-title {
-            color: var(--text-light);
-            font-size: 1.5rem;
-            font-weight: 600;
-            letter-spacing: 1px;
-        }
-
-        .cover-subtitle {
-            color: rgba(255, 255, 255, 0.5);
-            font-size: 0.9rem;
-            margin-top: 10px;
-        }
-
-        /* محتوى الدعوة الداخلي (مخفي في البداية) */
-        .actual-invitation {
-            position: absolute;
+        /* جزيئات ضوئية ناعمة متساقطة في الخلفية الفاتحة */
+        .particles {
+            position: fixed;
             top: 0; left: 0; width: 100%; height: 100%;
-            padding: 40px 30px;
-            display: flex;
-            flex-direction: column;
-            justify-content: space-between;
-            opacity: 0;
-            transform: scale(0.9) translateY(20px);
-            transition: all 0.6s cubic-bezier(0.25, 1, 0.5, 1);
             pointer-events: none;
+            background: radial-gradient(circle at 50% 50%, #fdfaf6 0%, #ede0d4 100%);
             z-index: 1;
         }
 
-        /* تأثيرات الأنميشن عند الفتح النظيف 100% */
-        .invitation-container.opened {
-            background: rgba(255, 255, 255, 0.09);
-            border: 1px solid rgba(212, 175, 55, 0.4);
-            box-shadow: 0 40px 80px rgba(212, 175, 55, 0.1);
-            cursor: default;
-        }
-
-        .invitation-container.opened .invitation-container::before {
-            border: 1px solid rgba(212, 175, 55, 0.5);
-        }
-
-        .invitation-container.opened .cover-content {
+        /* حاوية الدعوة بتتصميم زجاجي فاتح وفخم (Soft White Glassmorphism) */
+        .invitation-container {
+            width: 100%;
+            max-width: 520px;
+            margin: 20px;
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(197, 168, 128, 0.4);
+            border-radius: 30px;
+            padding: 40px 25px;
+            box-shadow: 0 20px 50px rgba(181, 153, 133, 0.15), inset 0 0 30px rgba(255, 255, 255, 0.6);
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            transform: translateY(30px);
             opacity: 0;
-            transform: scale(0.8);
-            pointer-events: none;
+            animation: fadeInUpCustom 1.2s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+            animation-delay: 0.3s;
         }
 
-        .invitation-container.opened .actual-invitation {
-            opacity: 1;
-            transform: scale(1) translateY(0);
-            pointer-events: auto;
-        }
-
-        /* نصوص تفاصيل الفرح */
-        .header-txt {
-            color: var(--gold);
-            font-size: 0.95rem;
-            letter-spacing: 2px;
-        }
-
-        .main-title {
-            font-size: 2rem;
-            color: #fff;
-            margin: 15px 0 5px 0;
-        }
-
-        .names-glow {
-            font-size: 1.5rem;
-            color: var(--text-light);
-            font-weight: bold;
-            margin: 20px 0;
-            text-shadow: 0 0 15px rgba(255,255,255,0.1);
-        }
-
-        .names-glow span {
-            color: var(--gold);
-            margin: 0 8px;
-        }
-
-        .wedding-desc {
-            color: rgba(255, 255, 255, 0.7);
-            font-size: 0.95rem;
-            line-height: 1.7;
-        }
-
-        .details-badge {
-            background: rgba(212, 175, 55, 0.08);
-            border: 1px solid rgba(212, 175, 55, 0.2);
-            border-radius: 14px;
-            padding: 15px;
-            margin: 20px 0;
-        }
-
-        .details-badge p {
-            color: var(--text-light);
-            font-size: 0.95rem;
-            margin: 6px 0;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: scale(1); box-shadow: 0 10px 25px rgba(212, 175, 55, 0.3); }
-            50% { transform: scale(1.05); box-shadow: 0 15px 35px rgba(212, 175, 55, 0.5); }
-        }
-
-        /* Responsive */
-        @media (max-width: 400px) {
-            .invitation-container {
-                width: 90%;
-                height: 500px;
-                padding: 20px;
+        @keyframes fadeInUpCustom {
+            to {
+                transform: translateY(0);
+                opacity: 1;
             }
+        }
+
+        /* خطوط ذهبية رقيقة متوهجة في الأركان */
+        .corner-glow {
+            position: absolute;
+            width: 40px; height: 40px;
+            border: 2px solid transparent;
+        }
+        .top-left { top: 20px; left: 20px; border-top-color: #c5a880; border-left-color: #c5a880; border-radius: 12px 0 0 0; }
+        .bottom-right { bottom: 20px; right: 20px; border-bottom-color: #c5a880; border-right-color: #c5a880; border-radius: 0 0 12px 0; }
+
+        /* الآية الكريمة بخط ذهبي كلاسيكي مبهج */
+        .quran-verse {
+            font-size: 13pt;
+            font-weight: bold;
+            color: #8c7355;
+            line-height: 1.8;
+            margin-bottom: 25px;
+            text-shadow: 0 1px 2px rgba(0,0,0,0.05);
+        }
+
+        .intro-text {
+            font-size: 11pt;
+            color: #7a6e67;
+            margin-bottom: 25px;
+        }
+
+        /* قسم العائلات */
+        .families-section {
+            display: flex;
+            justify-content: space-between;
+            margin: 25px 0;
+            border-top: 1px solid rgba(197, 168, 128, 0.25);
+            border-bottom: 1px solid rgba(197, 168, 128, 0.25);
+            padding: 20px 0;
+        }
+        .family-block {
+            width: 48%;
+            transition: transform 0.3s ease;
+        }
+        .family-block:hover {
+            transform: scale(1.03);
+        }
+        .family-title {
+            font-size: 9.5pt;
+            color: #a4865d;
+            display: block;
+            margin-bottom: 5px;
+        }
+        .family-name {
+            font-size: 11.5pt;
+            font-weight: bold;
+            color: #4a3e3d;
+        }
+
+        .invitation-phrase {
+            font-size: 11pt;
+            color: #7a6e67;
+            margin: 25px 0;
+        }
+
+        /* قسم الأسماء الفاخر مع تأثير البريق */
+        .couple-names-wrap {
+            margin: 35px 0;
+            position: relative;
+        }
+        
+        .names-badge {
+            background: linear-gradient(135deg, #ffffff 0%, #f7f1eb 100%);
+            padding: 22px 15px;
+            border-radius: 50px;
+            display: inline-block;
+            width: 95%;
+            border: 1px solid rgba(197, 168, 128, 0.4);
+            box-shadow: 0 10px 25px rgba(197, 168, 128, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* بريق يمر عبر الأسماء */
+        .names-badge::before {
+            content: '';
+            position: absolute;
+            top: 0; left: -100%; width: 50%; height: 100%;
+            background: linear-gradient(to right, transparent, rgba(255,255,255,0.6), transparent);
+            transform: skewX(-25deg);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes shine {
+            0% { left: -100%; }
+            20% { left: 150%; }
+            100% { left: 150%; }
+        }
+
+        .name-txt {
+            font-size: 25pt;
+            font-weight: bold;
+            color: #4a3e3d;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        
+        /* إيموجي الخاتم المتحرك الذي ينبض ويلف بحركة كيريتيف */
+        .ring-emoji {
+            font-size: 24pt;
+            margin: 0 15px;
+            display: inline-block;
+            vertical-align: middle;
+            animation: ringAnimation 2.5s infinite ease-in-out;
+            filter: drop-shadow(0 2px 5px rgba(0,0,0,0.1));
+        }
+
+        @keyframes ringAnimation {
+            0% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.2) rotate(15deg); }
+            100% { transform: scale(1) rotate(0deg); }
+        }
+        
+        .will-of-god {
+            font-size: 11pt;
+            color: #8c7e74;
+            margin-bottom: 35px;
+        }
+
+        /* كروت التفاصيل الزجاجية الفاتحة */
+        .event-details-grid {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+            margin: 30px 0;
+        }
+        
+        .detail-card {
+            flex: 1;
+        }
+        
+        .card-inner {
+            background: rgba(255, 255, 255, 0.6);
+            padding: 20px 8px;
+            border-radius: 20px;
+            border: 1px solid rgba(197, 168, 128, 0.2);
+            border-bottom: 4px solid #c5a880;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .detail-card:hover .card-inner {
+            transform: translateY(-8px);
+            background: #ffffff;
+            border-bottom-color: #a4865d;
+            box-shadow: 0 12px 25px rgba(197, 168, 128, 0.2);
+        }
+        
+        .icon-wrap {
+            font-size: 18pt;
+            margin-bottom: 8px;
+            display: inline-block;
+        }
+        
+        .detail-label {
+            font-size: 9pt;
+            color: #a4865d;
+            margin-bottom: 5px;
+            display: block;
+        }
+        
+        .detail-val {
+            font-size: 10pt;
+            font-weight: bold;
+            color: #4a3e3d;
+            line-height: 1.4;
+        }
+
+        /* زر الخريطة */
+        .action-container {
+            margin-top: 40px;
+        }
+
+        .btn-creative-location {
+            display: inline-block;
+            background: linear-gradient(135deg, #4a3e3d 0%, #2d2423 100%);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 16px 35px;
+            font-size: 11pt;
+            font-weight: bold;
+            border-radius: 35px;
+            transition: all 0.4s ease;
+            box-shadow: 0 10px 20px rgba(74, 62, 61, 0.15);
+            border: none;
+        }
+
+        .btn-creative-location:hover {
+            transform: translateY(-3px);
+            background: linear-gradient(135deg, #c5a880 0%, #a4865d 100%);
+            box-shadow: 0 10px 25px rgba(197, 168, 128, 0.3);
+        }
+
+        /* ويدجت الموسيقى بموجات متحركة */
+        .audio-player-widget {
+            margin-top: 35px;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 12px 20px;
+            border-radius: 50px;
+            font-size: 9pt;
+            color: #7a6e67;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            border: 1px solid rgba(197, 168, 128, 0.2);
+        }
+        
+        .sound-wave {
+            display: flex;
+            align-items: flex-end;
+            gap: 3px;
+            height: 15px;
+        }
+        .sound-wave span {
+            width: 3px;
+            background: #c5a880;
+            border-radius: 3px;
+            animation: bounce 1s ease-in-out infinite alternate;
+        }
+        .sound-wave span:nth-child(2) { height: 10px; animation-delay: 0.2s; }
+        .sound-wave span:nth-child(3) { height: 15px; animation-delay: 0.4s; }
+        .sound-wave span:nth-child(4) { height: 8px; animation-delay: 0.6s; }
+
+        @keyframes bounce {
+            100% { height: 3px; }
+        }
+
+        /* شاشة البدء بالفاتح المبهج */
+        .overlay-touch {
+            position: fixed;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: #fbf7f2;
+            z-index: 9999;
+            color: #4a3e3d;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            cursor: pointer;
+            transition: all 0.8s cubic-bezier(0.77, 0, 0.175, 1);
+        }
+        .overlay-touch.hidden {
+            transform: translateY(-100%);
+            opacity: 0;
+        }
+        
+        .start-btn {
+            background: #4a3e3d;
+            color: #ffffff;
+            border: none;
+            padding: 15px 45px;
+            font-size: 13pt;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 30px;
+            box-shadow: 0 10px 25px rgba(74, 62, 61, 0.2);
+        }
+        .start-btn:hover {
+            background: #c5a880;
+            box-shadow: 0 10px 25px rgba(197, 168, 128, 0.4);
         }
     </style>
 </head>
 <body>
 
-    <div class="invitation-container" id="inviteCard" onclick="openCard()">
-        
-        <div class="cover-content" id="coverContent">
-            <div class="seal-button">✉️</div>
-            <h2 class="cover-title">دعوة زفاف غالية</h2>
-            <p class="cover-subtitle">اضغط لفتح الرسالة الموسيقية</p>
-        </div>
-
-        <div class="actual-invitation">
-            <div>
-                <p class="header-txt">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
-                <h1 class="main-title">دعوة زفاف</h1>
-            </div>
-
-            <div class="names-section">
-                <p class="wedding-desc">نتشرف بدعوتكم لحضور حفل زفاف</p>
-                <div class="names-glow">
-                    OMAR MAGDY
-                    <span>❤</span>
-                    HANEN EHAB
-                </div>
-            </div>
-
-            <p class="wedding-desc">
-                فرحتنا مش هتكمل من غيركم
-            </p>
-
-            <div class="details-badge">
-                <p>📅 يوم [26] الموافق [2026]</p>
-                <p>📍 في قاعة [La pensie venue  دار جاردينيا]</p>
-            </div>
-        </div>
-
+    <div id="welcomeOverlay" class="overlay-touch" onclick="startInvitation()">
+        <div class="animate__animated animate__zoomIn" style="font-size: 45pt; margin-bottom: 10px;">💍</div>
+        <div class="animate__animated animate__fadeInUp" style="font-size: 22pt; font-weight: bold; color: #4a3e3d;">دعوة زفاف عمر وحنين</div>
+        <div class="animate__animated animate__fadeInUp" style="font-size: 11pt; color: #8c7e74; margin-top: 8px;">اضغط لفتح الدعوة والاستماع إلى الموسيقى ✨</div>
+        <button class="start-btn animate__animated animate__pulse animate__infinite">افتح الدعوة 🤍</button>
     </div>
 
-   <audio id="bgMusic" loop preload="auto">
-    <source src="https://files.catbox.moe/ljzb43.mp3">
-</audio>
+    <div class="particles"></div>
+
+    <div class="invitation-container">
+        <div class="corner-glow top-left"></div>
+        <div class="corner-glow bottom-right"></div>
+
+        <div class="quran-verse animate__animated animate__fadeIn animate__delay-1s">
+            بَارَكَ اللَّهُ لَكُمَا وَبَارَكَ عَلَيْكُمَا وَجَمَعَ بَيْنَكُمَا فِي خَيْرٍ
+        </div>
+
+        <div class="intro-text">
+            بمشاعر مليئة بالفرح والسرور تتشرف
+        </div>
+
+        <div class="families-section">
+            <div class="family-block">
+                <span class="family-title">عائلة السيد</span>
+                <span class="family-name">مجدي صفوت زين العابدين</span>
+            </div>
+            <div class="family-block">
+                <span class="family-title">عائلة السيد</span>
+                <span class="family-name">إيهاب محمد حسين</span>
+            </div>
+        </div>
+
+        <div class="invitation-phrase">
+            بدعوتكم لحضور حفل زفاف نجليْهما
+        </div>
+
+        <div class="couple-names-wrap">
+            <div class="names-badge">
+                <span class="name-txt">عُمَر</span>
+                <span class="ring-emoji">💍</span>
+                <span class="name-txt">حَنِين</span>
+            </div>
+        </div>
+
+        <div class="will-of-god">
+            وذلك بمشيئة الله تعالى
+        </div>
+
+        <div class="event-details-grid">
+            <div class="detail-card">
+                <div class="card-inner">
+                    <div class="icon-wrap">📅</div>
+                    <span class="detail-label">يوم الأحد</span>
+                    <span class="detail-val">26/07/2026</span>
+                </div>
+            </div>
+            <div class="detail-card">
+                <div class="card-inner">
+                    <div class="icon-wrap">📍</div>
+                    <span class="detail-label">المكان</span>
+                    <span class="detail-val">جاردينيا طريق السويس<br><span style="font-size:8.5pt; color:#a4865d;">قاعة البانسيه</span></span>
+                </div>
+            </div>
+            <div class="detail-card">
+                <div class="card-inner">
+                    <div class="icon-wrap">⏰</div>
+                    <span class="detail-label">الساعة</span>
+                    <span class="detail-val">7:30 مساءً</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="action-container">
+            <a href="https://maps.app.goo.gl/RoaYBMZpp9HZzwhB8?g_st=iw" target="_blank" class="btn-creative-location">
+                 📍 عرض موقع القاعة عبر GPS
+            </a>
+        </div>
+
+        <div class="audio-player-widget">
+            <div class="sound-wave">
+                <span></span><span></span><span></span><span></span>
+            </div>
+            <span>الخلفية الموسيقية تعمل الآن.. دامت أفراحكم 🤍</span>
+        </div>
+    </div>
+
+    <audio id="weddingMusic" loop>
+        <source src="https://files.catbox.moe/ljzb43.mp3" type="audio/mpeg">
+    </audio>
 
     <script>
-        function openCard() {
-            const card = document.getElementById('inviteCard');
-            const music = document.getElementById('bgMusic');
+        function startInvitation() {
+            // حركة إخفاء سينمائية ناعمة لأعلى
+            const overlay = document.getElementById('welcomeOverlay');
+            overlay.classList.add('hidden');
             
-            // إضافة كلاس الفتح لتشغيل الأنيميشن النظيف
-            card.classList.add('opened');
-            
-            // تشغيل الأغنية فوراً بعد تفاعل المستخدم الصريح
-            music.play().catch(err => {
-                console.log("Audio presentation blocked: ", err);
+            // تشغيل الأغنية فوراً
+            const audio = document.getElementById('weddingMusic');
+            audio.play().catch(function(error) {
+                console.log("Playback interaction complete", error);
             });
         }
     </script>
